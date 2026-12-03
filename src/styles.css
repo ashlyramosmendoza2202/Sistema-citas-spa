@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 :root {
   --bg-page: #FDF8F6;
   --bg-card: #FFFFFF;
@@ -18,8 +20,13 @@
 body {
   background-color: var(--bg-page);
   color: var(--brown-dark);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
 }
 
 .container {
@@ -46,7 +53,7 @@ body {
   padding: 12px 22px;
   border-radius: 12px;
   font-weight: 600;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
@@ -55,7 +62,7 @@ body {
 
 .btn-primary:hover {
   background-color: #633B38;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn-pink {
@@ -65,7 +72,7 @@ body {
   padding: 12px 22px;
   border-radius: 12px;
   font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
@@ -75,7 +82,7 @@ body {
 .btn-pink:hover {
   background-color: var(--pink-deep);
   color: #FFFFFF;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .card {

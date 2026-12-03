@@ -1,53 +1,106 @@
-<section class="container">
-  <div class="cover card">
-    <div class="cover-text">
-      <span class="cover-tag">✦ Bienvenida a ASHLUX SPA BEAUTY</span>
-      <h1 class="cover-title">
-        Tu momento de <span>belleza y calma</span> comienza aquí
-      </h1>
-      <p class="cover-desc">
-        Descubre nuestros masajes relajantes, tratamientos faciales con cuarzo rosa y rituales
-        corporales en un espacio diseñado para consentirte.
+<section class="portada-hero">
+  <img
+    src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1400"
+    alt="Portada AshluxSpa"
+    class="portada-bg"
+  />
+  <div class="portada-overlay">
+    <div class="portada-caja">
+      <p class="portada-kicker">SANTUARIO DE BELLEZA &amp; BIENESTAR</p>
+      <h1 class="portada-marca font-script">AshluxSpa</h1>
+      <p class="portada-frase">
+        Un espacio cálido y sofisticado para consentir tu piel, renovar tu energía y agendar tus citas sin complicaciones.
       </p>
-
-      <div class="cover-main-btn">
-        <a routerLink="/reservar" class="btn-hero-main">Reservar Cita Ahora →</a>
-        <a routerLink="/servicios" class="btn-primary">Ver Catálogo</a>
-      </div>
-
-      <div class="cover-highlights">
-        <div>
-          <strong>+15</strong>
-          <span>Rituales &amp; Tratamientos</span>
-        </div>
-        <div>
-          <strong>100%</strong>
-          <span>Atención Personalizada</span>
-        </div>
-        <div>
-          <strong>VIP</strong>
-          <span>Cabinas Privadas</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="cover-media">
-      <img
-        src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=900"
-        alt="Portada ASHLUX SPA BEAUTY"
-      />
-      <div class="cover-caption">
-        <span>Edición Especial Blush &amp; Cacao</span>
-        <strong>Hasta 15% OFF en paquetes faciales</strong>
+      <div class="portada-btns">
+        <a routerLink="/reservar" class="btn-pink">Reservar Cita</a>
+        <a routerLink="/servicios" class="btn-borde-claro">Ver Servicios</a>
       </div>
     </div>
   </div>
+</section>
 
-  <div class="promo-banner">
-    <div>
-      <h2>Promoción Destacada: Ritual Glow &amp; Relax</h2>
-      <p>Facial hidratante Rose Quartz + Masaje relajante de 60 minutos con aroma a vainilla y rosa.</p>
+<section class="container">
+  <div class="experiencia-box card">
+    <div class="experiencia-texto">
+      <span class="experiencia-script font-script">Bienvenidos a la experiencia</span>
+      <h2 class="experiencia-titulo">EXPERIENCIA <span class="marca-rosada">ASHLUXSPA</span></h2>
+      <p>
+        Somos un espacio dedicado a realzar tu belleza natural y tu bienestar integral, combinando
+        técnicas relajantes, estética facial y corporal y una atención cercana y cuidada en cada detalle.
+      </p>
+      <p>
+        Trabajamos con calidez, higiene, puntualidad, respeto y pasión por el servicio para que cada visita
+        se sienta como un respiro exclusivo para ti.
+      </p>
+
+      <div class="experiencia-acciones">
+        <button type="button" class="btn-porque" (click)="toggleFilosofia()">
+          {{ mostrarFilosofia ? 'Ocultar Misión, Visión y Valores' : 'Por qué AshluxSpa?' }}
+        </button>
+        <a routerLink="/panel" class="btn-primary">Ir al Panel</a>
+      </div>
     </div>
-    <a routerLink="/servicios" class="btn-pink">Explorar Promociones</a>
+
+    <div class="experiencia-fotos">
+      <img
+        src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=700"
+        alt="Ambiente relajante AshluxSpa"
+        class="foto-principal"
+      />
+      <img
+        src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600"
+        alt="Tratamiento facial en AshluxSpa"
+        class="foto-secundaria"
+      />
+    </div>
+  </div>
+
+  @if (mostrarFilosofia) {
+    <div class="filosofia-grid">
+      <article class="card filosofia-card">
+        <h3>Misión</h3>
+        <p>
+          Brindar experiencias de spa y belleza personalizadas en un ambiente armonioso y acogedor,
+          promoviendo el cuidado de la piel, el descanso mental y la confianza de cada clienta.
+        </p>
+      </article>
+
+      <article class="card filosofia-card">
+        <h3>Visión</h3>
+        <p>
+          Consolidarnos como un referente cercano y elegante de bienestar y estética en Santo Domingo Este,
+          destacando por la calidad de nuestros rituales y la calidez de nuestro equipo.
+        </p>
+      </article>
+
+      <article class="card filosofia-card">
+        <h3>Valores</h3>
+        <ul>
+          <li><strong>Calidez y respeto:</strong> trato humano y atento en cada cita.</li>
+          <li><strong>Higiene y excelencia:</strong> protocolos limpios y cuidadosos.</li>
+          <li><strong>Bienestar integral:</strong> equilibrio entre estética y relajación.</li>
+          <li><strong>Compromiso:</strong> puntualidad y dedicación en cada servicio.</li>
+        </ul>
+      </article>
+    </div>
+  }
+</section>
+
+<section class="galeria-hover-section">
+  <div class="container">
+    <h2 class="section-title">Explora Nuestro Mundo</h2>
+    <p class="section-subtitle">Pasa el cursor sobre cada imagen y entra a la sección que prefieras.</p>
+  </div>
+
+  <div class="hover-strip">
+    @for (exp of experiencias; track exp.titulo) {
+      <a [routerLink]="exp.ruta" class="hover-tile">
+        <img [src]="exp.imagen" [alt]="exp.titulo" />
+        <div class="hover-caption">
+          <span>{{ exp.subtitulo }}</span>
+          <strong>{{ exp.titulo }}</strong>
+        </div>
+      </a>
+    }
   </div>
 </section>
