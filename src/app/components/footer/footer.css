@@ -1,43 +1,114 @@
 .footer {
-  background-color: var(--brown-dark);
+  background-color: #361F1D;
   color: #FDF8F6;
-  margin-top: 52px;
-  padding: 28px 20px;
+  margin-top: 56px;
+  padding-top: 40px;
 }
 
 .footer-inner {
   max-width: 1180px;
   margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
+  padding: 0 20px 32px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1.2fr;
+  gap: 28px;
 }
 
-.footer h3 {
-  letter-spacing: 2px;
+.footer-logo {
+  font-size: 2.6rem;
   color: var(--pink-blush);
-  margin-bottom: 4px;
+  line-height: 1.05;
+}
+
+.footer-sub {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  color: var(--pink-light);
+  font-weight: 700;
+  margin-bottom: 10px;
 }
 
 .footer p {
   font-size: 0.9rem;
-  opacity: 0.92;
+  color: #F3E6E4;
+  margin-bottom: 6px;
 }
 
-.footer-links {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
+.footer h4 {
+  color: var(--pink-blush);
+  font-size: 1rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
 }
 
-.footer-links a {
-  color: #FDF8F6;
+.footer-social {
+  margin-top: 12px;
+}
+
+.social-pill {
+  display: inline-block;
+  background-color: rgba(232, 180, 184, 0.16);
+  border: 1px solid var(--pink-blush);
+  color: var(--pink-blush);
   text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.social-pill:hover {
+  background-color: var(--pink-blush);
+  color: var(--brown-dark);
+}
+
+.footer-nav {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.footer-nav a {
+  color: var(--pink-blush);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.footer-nav a:hover {
+  text-decoration: underline;
+}
+
+.sucursal-item {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sucursal-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.sucursal-item strong {
+  display: block;
+  color: #FFFFFF;
   font-size: 0.92rem;
 }
 
-.footer-links a:hover {
-  color: var(--pink-blush);
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  padding: 16px 20px;
+  font-size: 0.84rem;
+  color: var(--pink-light);
+}
+
+@media (max-width: 860px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
 }
