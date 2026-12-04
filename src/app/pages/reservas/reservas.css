@@ -1,77 +1,109 @@
-.reservas-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 8px;
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 24px 56px;
+  color: #4A2C2A;
 }
 
-.tabla-wrap {
+.reservas-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.section-title {
+  margin: 0 0 4px;
+  font-size: 1.85rem;
+  color: #4A2C2A;
+}
+
+.section-subtitle {
+  margin: 0;
+  color: #6E4946;
+  font-size: 0.94rem;
+}
+
+.btn-pink {
+  display: inline-block;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background-color: #4A2C2A;
+  color: #FDF8F6;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.btn-pink:hover {
+  background-color: #361F1D;
+}
+
+.card.tabla-wrap {
+  background-color: #FFFFFF;
+  border: 1px solid #F0D5D8;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 26px rgba(74, 44, 42, 0.07);
   overflow-x: auto;
-  padding: 8px;
 }
 
 .reservas-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 720px;
-}
-
-.reservas-table th,
-.reservas-table td {
-  padding: 14px 16px;
   text-align: left;
-  border-bottom: 1px solid var(--border-soft);
-  font-size: 0.93rem;
+  font-size: 0.9rem;
 }
 
 .reservas-table th {
-  color: var(--brown-dark);
-  background-color: var(--pink-light);
-  font-weight: 700;
+  padding: 12px 14px;
+  background-color: #FDF3F4;
+  color: #4A2C2A;
+  border-bottom: 1.5px solid #E8B4B8;
+  font-weight: 600;
 }
 
 .reservas-table td {
-  color: var(--brown-soft);
-}
-
-.reservas-table td strong {
-  display: block;
-  color: var(--brown-dark);
+  padding: 13px 14px;
+  border-bottom: 1px solid #F4E4E6;
+  vertical-align: middle;
 }
 
 .hora-sub {
+  display: block;
   font-size: 0.82rem;
-  color: var(--brown-soft);
+  color: #6E4946;
+  margin-top: 2px;
 }
 
 .estado-badge {
   display: inline-block;
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: 999px;
+  background-color: #F6E3E5;
+  color: #4A2C2A;
   font-size: 0.8rem;
-  font-weight: 700;
-  background-color: #F7EAE8;
-  color: var(--brown-soft);
+  font-weight: 600;
 }
 
 .estado-badge.confirmada {
-  background-color: var(--pink-blush);
-  color: var(--brown-dark);
+  background-color: #E6F6EC;
+  color: #1A6B42;
 }
 
 .btn-toggle {
-  background-color: var(--bg-page);
-  color: var(--brown-dark);
-  border: 1px solid var(--border-soft);
-  padding: 7px 12px;
+  border: 1px solid #E8B4B8;
   border-radius: 8px;
-  font-size: 0.84rem;
+  padding: 6px 12px;
+  background-color: #FDF8F6;
+  color: #4A2C2A;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .btn-toggle:hover {
-  border-color: var(--brown-dark);
+  background-color: #F6E3E5;
 }

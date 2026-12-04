@@ -1,5 +1,19 @@
 import { Injectable } from '@angular/core';
 
+export type EstadoCitaSpa = 'Confirmada' | 'Pendiente' | 'Cancelado';
+
+export interface ReservaSpa {
+  id: number;
+  cliente: string;
+  servicio: string;
+  terapeuta: string;
+  fecha: string;
+  hora: string;
+  estado: EstadoCitaSpa;
+}
+
+const STORAGE_KEY = 'ashlux_spa_reservas_v2';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -77,18 +91,77 @@ export class SpaData {
     }
   ];
 
-  reservas = [
-    { id: 101, cliente: 'Laura Gómez', servicio: 'Masaje Geotermal con Piedras Volcánicas', terapeuta: 'Valeria Mendoza', fecha: '2026-11-28', hora: '10:00 AM', estado: 'Confirmada' },
-    { id: 102, cliente: 'Mariana Pérez', servicio: 'Ritual Facial Rose Quartz & Ácido Hialurónico', terapeuta: 'Camila Duarte', fecha: '2026-11-28', hora: '02:00 PM', estado: 'Pendiente' },
-    { id: 103, cliente: 'Andrea Castillo', servicio: 'Exfoliación Corporal de Cacao & Vainilla', terapeuta: 'Sofía Almonte', fecha: '2026-12-04', hora: '11:30 AM', estado: 'Confirmada' },
-    { id: 104, cliente: 'Valentina Mejía', servicio: 'Drenaje Linfático & Relax Corporal', terapeuta: 'Daniela Rosario', fecha: '2026-12-05', hora: '04:00 PM', estado: 'Pendiente' }
+  private reservaInicial: ReservaSpa[] = [
+    {
+      id: 101,
+      cliente: 'Laura Gómez',
+      servicio: 'Masaje Geotermal con Piedras Volcánicas',
+      terapeuta: 'Valeria Mendoza',
+      fecha: '2026-11-28',
+      hora: '10:00 AM',
+      estado: 'Confirmada'
+    }
   ];
 
-  agregarReserva(nuevaReserva: any) {
-    this.reservas.push({
-      id: this.reservas.length + 101,
-      ...nuevaReserva,
-      estado: 'Confirmada'
-    });
+  get reservas(): ReservaSpa[] {
+    try {
+      localStorage.removeItem('ashlux_citas_spa_v1');
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        return [...this.reservaInicial];
+      }
+      const parsed = JSON.parse(raw) as ReservaSpa[];
+      return Array.isArray(parsed) && parsed.length > 0
+        ? parsed
+        : [...this.reservaInicial];
+    } catch {
+      return [...this.reservaInicial];
+    }
+  }
+
+  private guardarLista(lista: ReservaSpa[]): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    } catch {
+      // Ignora si localStorage no está disponible
+    }
+  }
+
+  agregarReserva(nuevaReserva: Partial<ReservaSpa>): void {
+    const actual = this.reservas;
+    const siguienteId =
+      actual.length > 0
+        ? Math.max(...actual.map((r) => r.id)) + 1
+        : 101;
+
+    const nuevaLista: ReservaSpa[] = [
+      ...actual,
+      {
+        id: siguienteId,
+        cliente: nuevaReserva.cliente ?? '',
+        servicio: nuevaReserva.servicio ?? this.servicios[0].nombre,
+        terapeuta: nuevaReserva.terapeuta ?? this.terapeutas[0].nombre,
+        fecha: nuevaReserva.fecha ?? '2026-12-04',
+        hora: nuevaReserva.hora ?? '10:00 AM',
+        estado: nuevaReserva.estado ?? 'Confirmada'
+      }
+    ];
+    this.guardarLista(nuevaLista);
+  }
+
+  actualizarEstado(id: number, nuevoEstado: EstadoCitaSpa): void {
+    const actualizada = this.reservas.map((r) =>
+      r.id === id ? { ...r, estado: nuevoEstado } : r
+    );
+    this.guardarLista(actualizada);
+  }
+
+  alternarEstado(r: ReservaSpa): void {
+    const siguiente: EstadoCitaSpa = r.estado === 'Confirmada' ? 'Pendiente' : 'Confirmada';
+    this.actualizarEstado(r.id, siguiente);
+  }
+
+  reiniciarSoloInicial(): void {
+    this.guardarLista([...this.reservaInicial]);
   }
 }

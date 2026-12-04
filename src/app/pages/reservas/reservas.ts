@@ -1,17 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { SpaData } from '../../services/spa-data';
+import { ReservaSpa, SpaData } from '../../services/spa-data';
 
 @Component({
   selector: 'app-reservas',
+  standalone: true,
   imports: [RouterLink],
   templateUrl: './reservas.html',
   styleUrl: './reservas.css'
 })
 export class Reservas {
-  constructor(public spa: SpaData) {}
+  spa = inject(SpaData);
 
-  cambiarEstado(reserva: any) {
-    reserva.estado = reserva.estado === 'Confirmada' ? 'Pendiente' : 'Confirmada';
+  cambiarEstado(r: ReservaSpa): void {
+    this.spa.alternarEstado(r);
   }
 }

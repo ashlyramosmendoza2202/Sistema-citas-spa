@@ -1,0 +1,11 @@
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #FDF8F6;
+  color: #4A2C2A;
+}
+
+.main-content {
+  flex: 1;
+}

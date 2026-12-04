@@ -1,1 +1,112 @@
-<p>panel-principal works!</p>
+<section class="panel-container">
+  <div class="panel-header">
+    <div>
+      <span class="panel-tag">AshluxSpa Beauty · Gestión</span>
+      <h1>Panel Principal</h1>
+      <p>Visualiza tus clientas agendadas, su terapeuta asignada y el estado de cada cita.</p>
+    </div>
+
+    <div class="panel-acciones-top">
+      <a routerLink="/reservar" class="btn-principal">+ Agendar clienta</a>
+      <button
+        type="button"
+        class="btn-secundario"
+        (click)="restablecerSoloUnaClienta()"
+      >
+        Dejar solo 1 clienta
+      </button>
+    </div>
+  </div>
+
+  <div class="metricas-grid">
+    <div class="metrica-card">
+      <span class="metrica-label">Total de citas</span>
+      <strong class="metrica-valor">{{ totalCitas }}</strong>
+    </div>
+
+    <div class="metrica-card">
+      <span class="metrica-label">Confirmadas</span>
+      <strong class="metrica-valor confirmada">{{ confirmadasCount }}</strong>
+    </div>
+
+    <div class="metrica-card">
+      <span class="metrica-label">Pendientes</span>
+      <strong class="metrica-valor pendiente">{{ pendientesCount }}</strong>
+    </div>
+
+    <div class="metrica-card">
+      <span class="metrica-label">Canceladas</span>
+      <strong class="metrica-valor cancelada">{{ canceladasCount }}</strong>
+    </div>
+  </div>
+
+  <div class="tabla-panel-card">
+    <div class="tabla-top">
+      <h2>Agenda de clientas</h2>
+      <span>Citas agendadas desde Reservas</span>
+    </div>
+
+    <div class="tabla-responsive">
+      <table class="tabla-citas">
+        <thead>
+          <tr>
+            <th>Clienta</th>
+            <th>Servicio</th>
+            <th>Terapeuta</th>
+            <th>Fecha</th>
+            <th>Hora</th>
+            <th>Estado</th>
+            <th>Cambiar estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cita of citas; track cita.id) {
+            <tr>
+              <td class="td-cliente">{{ cita.cliente }}</td>
+              <td>{{ cita.servicio }}</td>
+              <td class="td-terapeuta">{{ cita.terapeuta }}</td>
+              <td>{{ cita.fecha }}</td>
+              <td>{{ cita.hora }}</td>
+              <td>
+                <span
+                  class="badge-estado"
+                  [class.estado-confirmada]="cita.estado === 'Confirmada'"
+                  [class.estado-pendiente]="cita.estado === 'Pendiente'"
+                  [class.estado-cancelado]="cita.estado === 'Cancelado'"
+                >
+                  {{ cita.estado }}
+                </span>
+              </td>
+              <td class="td-acciones">
+                <button
+                  type="button"
+                  class="btn-mini confirmar"
+                  [class.activo]="cita.estado === 'Confirmada'"
+                  (click)="cambiarEstado(cita.id, 'Confirmada')"
+                >
+                  Confirmada
+                </button>
+                <button
+                  type="button"
+                  class="btn-mini pendiente"
+                  [class.activo]="cita.estado === 'Pendiente'"
+                  (click)="cambiarEstado(cita.id, 'Pendiente')"
+                >
+                  Pendiente
+                </button>
+                <button
+                  type="button"
+                  class="btn-mini cancelar"
+                  [class.activo]="cita.estado === 'Cancelado'"
+                  (click)="cambiarEstado(cita.id, 'Cancelado')"
+                >
+                  Cancelado
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
