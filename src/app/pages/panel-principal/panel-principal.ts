@@ -20,10 +20,6 @@ export class PanelPrincipal {
     this.spa.actualizarEstado(id, nuevoEstado);
   }
 
-  restablecerSoloUnaClienta(): void {
-    this.spa.reiniciarSoloInicial();
-  }
-
   get totalCitas(): number {
     return this.citas.length;
   }

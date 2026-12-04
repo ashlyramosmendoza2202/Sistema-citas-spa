@@ -12,8 +12,6 @@ export interface ReservaSpa {
   estado: EstadoCitaSpa;
 }
 
-const STORAGE_KEY = 'ashlux_spa_reservas_v2';
-
 @Injectable({
   providedIn: 'root'
 })
@@ -103,39 +101,16 @@ export class SpaData {
     }
   ];
 
-  get reservas(): ReservaSpa[] {
-    try {
-      localStorage.removeItem('ashlux_citas_spa_v1');
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        return [...this.reservaInicial];
-      }
-      const parsed = JSON.parse(raw) as ReservaSpa[];
-      return Array.isArray(parsed) && parsed.length > 0
-        ? parsed
-        : [...this.reservaInicial];
-    } catch {
-      return [...this.reservaInicial];
-    }
-  }
-
-  private guardarLista(lista: ReservaSpa[]): void {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
-    } catch {
-      // Ignora si localStorage no está disponible
-    }
-  }
+  reservas: ReservaSpa[] = [...this.reservaInicial];
 
   agregarReserva(nuevaReserva: Partial<ReservaSpa>): void {
-    const actual = this.reservas;
     const siguienteId =
-      actual.length > 0
-        ? Math.max(...actual.map((r) => r.id)) + 1
+      this.reservas.length > 0
+        ? Math.max(...this.reservas.map((r) => r.id)) + 1
         : 101;
 
-    const nuevaLista: ReservaSpa[] = [
-      ...actual,
+    this.reservas = [
+      ...this.reservas,
       {
         id: siguienteId,
         cliente: nuevaReserva.cliente ?? '',
@@ -146,14 +121,12 @@ export class SpaData {
         estado: nuevaReserva.estado ?? 'Confirmada'
       }
     ];
-    this.guardarLista(nuevaLista);
   }
 
   actualizarEstado(id: number, nuevoEstado: EstadoCitaSpa): void {
-    const actualizada = this.reservas.map((r) =>
+    this.reservas = this.reservas.map((r) =>
       r.id === id ? { ...r, estado: nuevoEstado } : r
     );
-    this.guardarLista(actualizada);
   }
 
   alternarEstado(r: ReservaSpa): void {
@@ -162,6 +135,6 @@ export class SpaData {
   }
 
   reiniciarSoloInicial(): void {
-    this.guardarLista([...this.reservaInicial]);
+    this.reservas = [...this.reservaInicial];
   }
 }
